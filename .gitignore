@@ -1,0 +1,21 @@
+*.iml
+.gradle
+/local.properties
+/.idea
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+app/build/
+research/
+.kotlin/
+# 从官方 APK 提取的字节 metasec 签名库（arm64 only，专有二进制，不入库）
+app/src/main/jniLibs/
+build.log
+*.log
+*.apk
+*.keystore
+!debug.keystore
+!gradle/wrapper/gradle-wrapper.jar

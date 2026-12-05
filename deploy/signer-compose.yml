@@ -1,0 +1,21 @@
+# openhongguo-signer 签名服务
+# 用途：给红果 TV 客户端算请求签名（x-gorgon/x-argus/x-ladon/x-helios/x-medusa/x-khronos）
+# 部署：和现有宝塔环境共存，只监听 127.0.0.1，由宝塔 Nginx 反代对外
+services:
+  signer:
+    image: beilunyang/openhongguo-signer:latest
+    container_name: openhongguo-signer
+    restart: unless-stopped
+    # 只绑本机，公网一律走宝塔反代（不要写成 19830:19830）
+    ports:
+      - "127.0.0.1:19830:19830"
+    environment:
+      - JAVA_OPTS=-XX:MaxRAMPercentage=75 -Djava.io.tmpdir=/tmp
+      # 建议开启访问令牌：设置后所有请求需带 Authorization: Bearer <token>
+      # - SIGNER_TOKEN=换成你的随机串
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/19830 && printf \"GET /ready HTTP/1.0\\r\\n\\r\\n\" >&3 && grep -q \"\\\"ready\\\":true\" <&3'"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
